@@ -212,7 +212,7 @@ The base-to-novel methods are listed below. The time limit of each comes from `u
 | `IVL-12` | IVLP | 12 text, 12 vision | 0.0035 | 1 h |
 | `IVL-9` | IVLP | 9 text, 9 vision | 0.0035 | 1 h |
 | `DLP-12` | IVLP | 12 text, 0 vision | 0.0025 | 1 h |
-| `CoCoOp` | CoCoOp | none | 0.002 | 3 h |
+| `CoCoOp` | CoCoOp | 1 (text, input layer) | 0.002 | 3 h |
 | `ZeroshotCLIP` | ZeroshotCLIP | none | none | 1 h |
 
 This is the exact command used for the results. It submits 132 runs: 7 trained methods × 6 styles
