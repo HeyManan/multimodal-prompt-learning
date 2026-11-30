@@ -11,6 +11,33 @@ with [Dassl.pytorch](https://github.com/KaiyangZhou/Dassl.pytorch) at commit
 The original README is at [docs/ORIGINAL_README.md](docs/ORIGINAL_README.md). See
 [CONTRIBUTIONS.md](CONTRIBUTIONS.md) for what is new in this repository.
 
+## Headline result
+
+This project asks whether MaPLe's lead over independent V-L prompting grows as DomainNet styles move
+farther from ImageNet. All numbers are HM accuracy in %, mean ± sample SD over 3 seeds. A trend is
+the mean gap over the 3 far styles minus the mean gap over the 3 near styles, in percentage points.
+
+1. **Coupling the text and image prompts adds nothing.** Averaged over the 6 styles, MaPLe reaches
+   an HM of 70.86 ± 0.27 and IVL-12, which learns the same prompts without coupling, 71.00 ± 0.17.
+   The far − near trend of their gap (G1) is 0.08 ± 0.23, so it is not supported.
+2. **MaPLe's lead over Co-CoOp grows with distance from ImageNet.** The far − near trend of the
+   MaPLe − Co-CoOp gap (G2) is 2.83 ± 0.76, which is supported. Without quickdraw it is
+   0.88 ± 0.65, which is not supported, so the trend rests mostly on quickdraw.
+3. **The growth comes mostly from the image prompts.** G2 splits into three parts: deep text
+   prompts over Co-CoOp (G6, DLP-12 − Co-CoOp) add 0.90 ± 0.04, image prompts on top of deep text
+   prompts (G5, IVL-12 − DLP-12) add 1.85 ± 0.51, and coupling (G1) adds 0.08 ± 0.23.
+
+The headline table is `results/tables/domainnet_trends.md`. This command regenerates it and the
+other DomainNet tables from the committed results, on a CPU in seconds. Run it from the repository
+root after `conda activate maple`:
+
+```bash
+export PYTHONPATH="${PWD}" && python tools/analysis/domainnet_tables.py && python tools/analysis/domainnet_gap_tables.py
+```
+
+To rerun everything from scratch, follow the sections below: the DomainNet runs, the style distance
+job, then the DomainNet analysis.
+
 ## Setup on GAIVI
 
 Run every command from the repository root.
