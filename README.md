@@ -284,11 +284,16 @@ sbatch slurm/style_distance.sbatch
 
 ## DomainNet analysis
 
-These scripts read only `results/runs.csv` and `results/distance/`. They run on a CPU, from the
-repository root:
+The whole DomainNet pipeline runs in this order: the runs (DomainNet base-to-novel runs above),
+`collect_results.py`, the distance job (Style distance to ImageNet above), then the analysis below.
+
+The analysis scripts read only `results/runs.csv` and `results/distance/`. After new runs, first
+run `collect_results.py`, which gathers every `results.json` under `$OUTPUT/base2new/` into
+`results/runs.csv`, so it needs `$OUTPUT` set. All of these run on a CPU, from the repository root:
 
 ```bash
 export PYTHONPATH="${PWD}"
+python tools/analysis/collect_results.py
 python tools/analysis/domainnet_tables.py
 python tools/analysis/domainnet_gap_tables.py
 python tools/analysis/domainnet_figures.py
