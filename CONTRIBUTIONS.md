@@ -10,7 +10,7 @@ Dependency: github.com/KaiyangZhou/Dassl.pytorch @ c61a1b570ac6333bd50fb5ae06aea
 | `.gitignore` | New | Keeps outputs, logs, datasets and checkpoints out of git |
 | `tools/data/common.sh` | New | Download, checksum and image count helpers shared by the download scripts |
 | `tools/data/download_domainnet.sh` | New | Downloads the 6 DomainNet styles and the cleaned train/test lists, prints image counts |
-| `tools/data/download_eurosat_dtd_aircraft.sh` | New | Downloads EuroSAT, DTD and FGVC Aircraft into the `docs/DATASETS.md` layout; EuroSAT comes from the authors' Zenodo record because the documented host timed out |
+| `tools/data/download_eurosat_dtd.sh` | New | Downloads EuroSAT and DTD into the `docs/DATASETS.md` layout; EuroSAT comes from the authors' Zenodo record because the documented host timed out |
 | `tools/check_env.py` | New | Prints torch and CUDA versions, runs CLIP ViT-B/16 once on the GPU, loaded through `utils/clip_model.py` |
 | `slurm/test_env.sbatch` | New | One GPU, 10 minute GAIVI job that runs the environment check |
 | `requirements.txt` | Base repo @ 69bce21 | Replaced its 3 lines with every pip-installed version in `environment_freeze.txt`, plus `wheel`, which `tb-nightly` requires. Later added pyarrow, matplotlib and pytest, and their dependencies, for the style distance and the analysis |

@@ -64,7 +64,9 @@ git -C ../Dassl.pytorch checkout c61a1b570ac6333bd50fb5ae06aea59002fb20bb
 **3. Set `$DATA` and `$OUTPUT`**
 
 `$DATA` holds the datasets and `$OUTPUT` holds the run outputs. Each GAIVI storage area has a 100 GB
-quota per user, and the four datasets below need about 25 GB.
+quota per user. The download archives of the three datasets below total about 19.2 GB (DomainNet
+18.4 GB, DTD 0.6 GB, EuroSAT 0.1 GB), and the DomainNet download needs about 25 GB free while it
+runs.
 
 Replace `<your-netid>` with your USF NetID. On GAIVI `$USER` includes `@forest.usf.edu`, so it
 cannot be used in these paths and the NetID must be typed.
@@ -101,7 +103,7 @@ incomplete. `nohup` keeps them running after you log out.
 
 ```bash
 nohup bash tools/data/download_domainnet.sh > download_domainnet.log 2>&1 &
-nohup bash tools/data/download_eurosat_dtd_aircraft.sh > download_eurosat_dtd_aircraft.log 2>&1 &
+nohup bash tools/data/download_eurosat_dtd.sh > download_eurosat_dtd.log 2>&1 &
 ```
 
 `download_domainnet.log` ends with a table of image counts per style:

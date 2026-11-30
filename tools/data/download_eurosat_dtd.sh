@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Download EuroSAT, DTD and FGVC Aircraft into the layout of docs/DATASETS.md.
+# Download EuroSAT and DTD into the layout of docs/DATASETS.md.
 #
-#   DATA=/path/to/datasets bash tools/data/download_eurosat_dtd_aircraft.sh
+#   DATA=/path/to/datasets bash tools/data/download_eurosat_dtd.sh
 #
-# Result: $DATA/eurosat, $DATA/dtd and $DATA/fgvc_aircraft
+# Result: $DATA/eurosat and $DATA/dtd
 set -euo pipefail
 
 source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
@@ -20,9 +20,6 @@ DTD_URL="https://www.robots.ox.ac.uk/~vgg/data/dtd/download/dtd-r1.0.1.tar.gz"
 DTD_SPLIT_URL="https://drive.google.com/uc?export=download&id=1u3_QfB467jqHgNXC00UIzbLZRQCg2S7x"
 DTD_SPLIT_SHA256="f26ebeccd2b58e68d70f07a0dc39fe49bf7b69024bac34396b954dfd87969c38"
 DTD_IMAGES=5640
-
-AIRCRAFT_URL="https://www.robots.ox.ac.uk/~vgg/data/fgvc-aircraft/archives/fgvc-aircraft-2013b.tar.gz"
-AIRCRAFT_IMAGES=10000
 
 # The dataset classes silently make a new random split when the split file is
 # absent, so its checksum is verified here.
@@ -63,27 +60,11 @@ download_dtd() {
     check_image_count "${dataset_dir}/images" "*.jpg" "${DTD_IMAGES}"
 }
 
-download_aircraft() {
-    local dataset_dir="${DATA}/fgvc_aircraft"
-    local archive="${DATA}/fgvc-aircraft-2013b.tar.gz"
-    local extracted="${DATA}/fgvc-aircraft-2013b"
-    if [ ! -d "${dataset_dir}" ]; then
-        download "${AIRCRAFT_URL}" "${archive}"
-        # DATASETS.md keeps only data/, renamed to fgvc_aircraft/.
-        tar -xzf "${archive}" -C "${DATA}" fgvc-aircraft-2013b/data
-        mv "${extracted}/data" "${dataset_dir}"
-        rm -r "${extracted}"
-        rm "${archive}"
-    fi
-    check_image_count "${dataset_dir}/images" "*.jpg" "${AIRCRAFT_IMAGES}"
-}
-
 main() {
     require_data_dir
     require_commands curl unzip tar sha256sum
     download_eurosat
     download_dtd
-    download_aircraft
 }
 
 main
