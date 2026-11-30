@@ -64,11 +64,14 @@ git -C ../Dassl.pytorch checkout c61a1b570ac6333bd50fb5ae06aea59002fb20bb
 **3. Set `$DATA` and `$OUTPUT`**
 
 `$DATA` holds the datasets and `$OUTPUT` holds the run outputs. Each GAIVI storage area has a 100 GB
-quota per user, and the four datasets below need about 25 GB. `/general` is GAIVI's hot data area.
+quota per user, and the four datasets below need about 25 GB.
+
+Replace `<your-netid>` with your USF NetID. On GAIVI `$USER` includes `@forest.usf.edu`, so it
+cannot be used in these paths and the NetID must be typed.
 
 ```bash
-export DATA=/general/$USER/data
-export OUTPUT=/general/$USER/output
+export DATA=/data/<your-netid>/datasets
+export OUTPUT=/data/<your-netid>/output
 mkdir -p "$DATA" "$OUTPUT"
 ```
 
