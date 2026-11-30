@@ -215,8 +215,11 @@ The base-to-novel methods are listed below. The time limit of each comes from `u
 | `CoCoOp` | CoCoOp | none | 0.002 | 3 h |
 | `ZeroshotCLIP` | ZeroshotCLIP | none | none | 1 h |
 
+This is the exact command used for the results. It submits 132 runs: 7 trained methods × 6 styles
+× 3 seeds = 126 trained runs, plus 6 zero-shot runs, one per style.
+
 ```bash
-bash slurm/submit.sh --datasets domainnet_b2n_real --methods MaPLe CoCoOp ZeroshotCLIP --seeds 1 2 3
+bash slurm/submit.sh --datasets domainnet_b2n_clipart domainnet_b2n_infograph domainnet_b2n_painting domainnet_b2n_quickdraw domainnet_b2n_real domainnet_b2n_sketch --methods MaPLe IVL-12 ZeroshotCLIP DLP-12 MaPLe-12 IVL-9 MaPLe-shallow CoCoOp --seeds 1 2 3
 ```
 
 A Slurm array has one time limit, so a group with different limits becomes one array per limit. Each
