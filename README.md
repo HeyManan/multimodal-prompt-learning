@@ -119,6 +119,10 @@ This runs MaPLe on DTD, seed 1, for 1 epoch, and ends with a `results.json`. Slu
 10 minutes, and it passes when the last line of the output is `Smoke test passed.` It needs `$DATA`
 with DTD in it and `$OUTPUT`. Its results go to `$OUTPUT/smoke/`, so they never reach a table.
 
+The job scripts target GAIVI. `slurm/activate_env.sh` sources
+`/apps/anaconda3/etc/profile.d/conda.sh`, and the scripts use the `ClsGenAI` partition, so on
+another cluster those two lines must change.
+
 ```bash
 sbatch scripts/smoke_test.sh
 tail -n 1 smoke_<job id>.out
