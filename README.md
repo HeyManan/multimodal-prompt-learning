@@ -65,8 +65,8 @@ git -C ../Dassl.pytorch checkout c61a1b570ac6333bd50fb5ae06aea59002fb20bb
 
 `$DATA` holds the datasets and `$OUTPUT` holds the run outputs. Each GAIVI storage area has a 100 GB
 quota per user. The download archives of the three datasets below total about 19.2 GB (DomainNet
-18.4 GB, DTD 0.6 GB, EuroSAT 0.1 GB), and the DomainNet download needs about 25 GB free while it
-runs.
+18.4 GB, DTD 0.6 GB, EuroSAT 0.1 GB), plus about 6.3 GB for the ImageNet validation files used by
+the distance job. The DomainNet download needs about 25 GB free while it runs.
 
 Replace `<your-netid>` with your USF NetID. On GAIVI `$USER` includes `@forest.usf.edu`, so it
 cannot be used in these paths and the NetID must be typed.
